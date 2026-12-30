@@ -44,7 +44,7 @@ impl Doy {
     }
 
     /// Creates a new Doy, by the give `dayOfYear` and the `year`.
-    /// 1 = 1. Jan, 32 = 1. Feb, 0 = 31. Dec (year - 1)  
+    /// 1 = 1. Jan, 32 = 1. Feb, 0 = 31. Dec (year - 1)
     pub fn new(doy: i32, year: i32) -> Self {
         if doy < 1 {
             return Self::new(365 + i32::from(Self::is_leapyear(year - 1)) + doy, year - 1);
@@ -96,7 +96,7 @@ impl Doy {
     /// Is the given `year` a leap-year?
     #[inline]
     pub fn is_leapyear(year: i32) -> bool {
-        year % 4 == 0 && year % 100 != 0
+        year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
     }
 
     /// Is this year a leap-year?
@@ -366,10 +366,15 @@ mod should {
     }
 
     #[test]
-    fn return_leapyear() {
-        assert!(Doy::new(1, 2020).leapyear());
-        assert!(!Doy::new(1, 2018).leapyear());
-        assert!(!Doy::new(1, 2000).leapyear());
+    fn is_leap_year() {
+        assert!(!Doy::is_leapyear(1999), "1999 was not a leap year.");
+        assert!(Doy::is_leapyear(2020), "2020 was a standard leap year.");
+        assert!(!Doy::is_leapyear(2018), "2020 was not a leap year.");
+        assert!(!Doy::is_leapyear(1900), "1900 was not a leap year.");
+        assert!(
+            Doy::is_leapyear(2000),
+            "2000 was an extraordinary leap here."
+        );
     }
 
     #[test]
